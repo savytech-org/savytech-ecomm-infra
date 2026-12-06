@@ -27,44 +27,44 @@ env:
 
 jobs:
   # ---------------------------------------------------------------------------
-  # init:
-  #   name: terraform init & validate
-  #   runs-on: ubuntu-latest
-  #   steps:
-  #     - uses: actions/checkout@v7
+  init:
+    name: terraform init & validate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
 
-  #     - uses: hashicorp/setup-terraform@v4
-  #       with:
-  #         terraform_version: ${{ env.TF_VERSION }}
-  #         terraform_wrapper: false
+      - uses: hashicorp/setup-terraform@v4
+        with:
+          terraform_version: ${{ env.TF_VERSION }}
+          terraform_wrapper: false
 
-  #     - uses: aws-actions/configure-aws-credentials@v6
-  #       with:
-  #         role-to-assume: ${{ secrets.AWS_OIDC_ARN }}
-  #         aws-region: ${{ env.AWS_REGION }}
+      - uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ secrets.AWS_OIDC_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
 
-  #     - name: terraform init
-  #       run: terraform init
+      - name: terraform init
+        run: terraform init
 
-  #     - name: terraform fmt
-  #       run: terraform fmt -check -recursive
+      - name: terraform fmt
+        run: terraform fmt -check -recursive
 
-  #     - name: terraform validate
-  #       run: terraform validate
+      - name: terraform validate
+        run: terraform validate
 
 #   # ---------------------------------------------------------------------------
-  # tfsec:
-  #   name: security scan (tfsec) Phase(1)
-  #   needs: [init]
-  #   runs-on: ubuntu-latest
-  #   steps:
-  #     - uses: actions/checkout@v7
+  tfsec:
+    name: security scan (tfsec) Phase(1)
+    needs: [init]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
 
-  #     - name: tfsec
-  #       uses: aquasecurity/tfsec-action@v1.0.3
+      - name: tfsec
+        uses: aquasecurity/tfsec-action@v1.0.3
 
-  #       with:
-  #         soft_fail: true
+        with:
+          soft_fail: true
 
   sonar-scan:
     name: security scan (sonar-scan) Phase(2)
