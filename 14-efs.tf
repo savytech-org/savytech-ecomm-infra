@@ -109,9 +109,9 @@ resource "kubernetes_storage_class_v1" "efs" {
   metadata {
     name = "efs-sc"
     # Uncomment to make EFS the cluster's default StorageClass
-    # annotations = {
-    #   "storageclass.kubernetes.io/is-default-class" = "true"
-    # }
+    annotations = {
+      "storageclass.kubernetes.io/is-default-class" = "true"
+    }
   }
 
   storage_provisioner = "efs.csi.aws.com"
