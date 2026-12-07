@@ -14,7 +14,7 @@ resource "aws_flow_log" "flow_log" {
 
 # The CloudWatch "folder" where the records are kept.
 resource "aws_cloudwatch_log_group" "flow_log" {
-  name              = "savytech flow_log"
+  name              = "savytech_flow_log"
   retention_in_days = 7 # Delete records after 7 days, so the CloudWatch bill does not keep growing.
 }
 
