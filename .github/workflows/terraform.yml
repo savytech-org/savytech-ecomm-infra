@@ -189,10 +189,10 @@ jobs:
 
 # After creating a record with AWS loadbalancer to namecheap
 # for your argocd, then you can run this part. 
-      # - name: Argo CD is running
-      #   run: |
-      #     kubectl apply -f manifests/argocd-ingress.yaml
-      #     kubectl -n argocd get secret argocd-initial-admin-secret -o jsonpath="{.data.password}" | base64 -d; echo
+      - name: Argo CD is running
+        run: |
+          kubectl apply -f manifests/argocd-ingress.yaml
+          kubectl -n argocd get secret argocd-initial-admin-secret -o jsonpath="{.data.password}" | base64 -d; echo
 
 
 
