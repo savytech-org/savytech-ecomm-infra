@@ -92,7 +92,7 @@ jobs:
 # # #   # ---------------------------------------------------------------------------
   plan-apply:
     name: terraform plan and apply
-    needs: [sonar-sca
+    needs: [sonar-scan]
     if: ${{ !inputs.destroy }}
     runs-on: ubuntu-latest
     steps:
@@ -118,7 +118,7 @@ jobs:
         run: terraform apply -auto-approve tfplan
 
 # # #   # ---------------------------------------------------------------------------
-#   test:
+  test:
     name: verify deployment
     needs: [plan-apply]
     runs-on: ubuntu-latest
