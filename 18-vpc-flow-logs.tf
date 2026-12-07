@@ -8,13 +8,13 @@ resource "aws_flow_log" "flow_log" {
   vpc_id          = aws_vpc.vpc.id
 
   tags = {
-    Name = "pod5_flow_log" # A label you can see in the console.
+    Name = "savytech_flow_log" # A label you can see in the console.
   }
 }
 
 # The CloudWatch "folder" where the records are kept.
 resource "aws_cloudwatch_log_group" "flow_log" {
-  name              = "pod5_flow_log"
+  name              = "savytech flow_log"
   retention_in_days = 7 # Delete records after 7 days, so the CloudWatch bill does not keep growing.
 }
 
@@ -33,7 +33,7 @@ data "aws_iam_policy_document" "flow_log_assume_role" {
 }
 
 resource "aws_iam_role" "flow_log" {
-  name               = "pod5_flow_log_role"
+  name               = "savytech_flow_log_role"
   assume_role_policy = data.aws_iam_policy_document.flow_log_assume_role.json
 }
 
@@ -70,7 +70,7 @@ data "aws_iam_policy_document" "flow_log" {
 }
 
 resource "aws_iam_role_policy" "flow_log" {
-  name   = "pod5_flow_log_policy"
+  name   = "savytech_flow_log_policy"
   role   = aws_iam_role.flow_log.id
   policy = data.aws_iam_policy_document.flow_log.json
 }
