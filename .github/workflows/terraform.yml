@@ -1,28 +1,28 @@
-# name: terraform deployment
-# on: 
-#   push:
-#     branches: [main]
-#   workflow_dispatch:
-#     inputs:
-#       destroy:
-#         description: "Tick to destroy everything"
-#         type: boolean
-#         default: false
+name: terraform deployment
+on: 
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      destroy:
+        description: "Tick to destroy everything"
+        type: boolean
+        default: false
 
-# permissions:
-#   id-token: write # required for OIDC.
-#   contents: read
+permissions:
+  id-token: write # required for OIDC.
+  contents: read
 
-# # Never run two Terraform jobs against the same state at once
-# concurrency:
-#   group: terraform-eks
-#   cancel-in-progress: false
+# Never run two Terraform jobs against the same state at once
+concurrency:
+  group: terraform-eks
+  cancel-in-progress: false
 
-# env:
-#   AWS_REGION: us-east-1
-#   TF_VERSION: 1.16.5
-#   TF_IN_AUTOMATION: "true"
-#   TF_INPUT: "false"
+env:
+  AWS_REGION: us-east-1
+  TF_VERSION: 1.16.5
+  TF_IN_AUTOMATION: "true"
+  TF_INPUT: "false"
 
 
 # jobs:
