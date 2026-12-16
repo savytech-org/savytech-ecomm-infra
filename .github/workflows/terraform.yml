@@ -208,10 +208,11 @@ jobs:
   # plan-apply and test are skipped on that run. Comment it out again afterwards.
   # ---------------------------------------------------------------------------
   jobs:
-    destroy:
-      name: Terraform Destroy
-      runs-on: ubuntu-latest
-      if: github.event_name == 'workflow_dispatch' && inputs.destroy == true
+   destroy:
+    name: Terraform Destroy
+    runs-on: ubuntu-latest
+    if: github.event_name == 'workflow_dispatch' && inputs.destroy == true
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
